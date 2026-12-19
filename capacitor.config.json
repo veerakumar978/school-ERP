@@ -1,0 +1,9 @@
+{
+  "appId": "com.mountcarmel.erp",
+  "appName": "Mount Carmel Portal",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

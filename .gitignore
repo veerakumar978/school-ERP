@@ -1,0 +1,16 @@
+node_modules/
+android/
+scratch/
+*.apk
+*.bak*
+*.sql
+.env
+.env.*
+neet_m6_*.png
+transcript_last.txt
+scratch_*.txt
+scratch_*.js
+scratch_*.py
+scratch_*.jsonl
+.DS_Store
+Thumbs.db
