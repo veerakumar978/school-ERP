@@ -1,7 +1,7 @@
 // Mount Carmel Portal Service Worker
 // Production PWA with Cache Safety (Strictly network-only for authenticated APIs)
 
-const CACHE_NAME = 'mount-carmel-static-v2';
+const CACHE_NAME = 'mount-carmel-static-v3';
 
 const STATIC_SHELL_ASSETS = [
   '/',

@@ -7,6 +7,8 @@ import { MockUsers } from './auth/mockData.js';
 import { PermissionManager } from './auth/permissionManager.js';
 
 let isFreshLoginAction = false;
+let loginListenersBound = false;
+let activeLoginRole = 'student';
 
 
 const initBootstrap = () => {
@@ -28,9 +30,14 @@ const initBootstrap = () => {
   // Setup Global Logout Hook
   window.triggerAppLogout = () => {
     AuthService.logout();
+    if (window._liveClockInterval) {
+      clearInterval(window._liveClockInterval);
+      window._liveClockInterval = null;
+    }
     if (window.showToast) {
       window.showToast('success', 'Logged out successfully.');
     }
+    window.scrollTo(0, 0);
     RouteGuard.enforce(() => {
       initLoginUI();
     });
@@ -63,12 +70,12 @@ function initLoginUI() {
   }
 
   // Set default role tab
-  let activeRole = 'student';
+  activeLoginRole = 'student';
   const roleTabs = document.querySelectorAll('.role-tab-btn');
   
   // Switch to role helper
   const selectRole = (role) => {
-    activeRole = role;
+    activeLoginRole = role;
     
     // Toggle active classes on tabs
     roleTabs.forEach(btn => {
@@ -102,28 +109,11 @@ function initLoginUI() {
     clearValidationErrors();
   };
 
-  // Assign tab click listeners
-  roleTabs.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const role = btn.getAttribute('data-role');
-      selectRole(role);
-    });
-    // Keyboard navigation support
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const role = btn.getAttribute('data-role');
-        selectRole(role);
-      }
-    });
-  });
-
   // Prefill helper
   const populateCredentials = (role) => {
-    // Try to retrieve remembered values first
     const remembered = RememberMeManager.get(role);
     const rememberCheckbox = document.getElementById('remember-me');
-    
+
     if (rememberCheckbox) {
       rememberCheckbox.checked = !!remembered;
     }
@@ -180,86 +170,110 @@ function initLoginUI() {
   const btnText = loginBtn.querySelector('.btn-text');
   const spinner = loginBtn.querySelector('.spinner');
 
-  loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearValidationErrors();
+  // Bind login DOM listeners only once so logout -> re-login never duplicates submit/tab handlers
+  if (!loginListenersBound) {
+    loginListenersBound = true;
 
-    // Collect data based on active role
-    const inputData = {};
-    if (activeRole === 'student') {
-      inputData.studentName = document.getElementById('student-name').value;
-      inputData.rollNumber = document.getElementById('student-roll').value;
-    } else if (activeRole === 'teacher') {
-      inputData.teacherName = document.getElementById('teacher-name').value;
-      inputData.password = document.getElementById('teacher-password').value;
-      inputData.assignedClass = document.getElementById('teacher-class').value;
-    } else if (activeRole === 'admin') {
-      inputData.adminName = document.getElementById('admin-name').value;
-      inputData.password = document.getElementById('admin-password').value;
-    } else if (activeRole === 'superadmin') {
-      inputData.username = document.getElementById('super-username').value;
-      inputData.password = document.getElementById('super-password').value;
-    }
+    // Assign tab click listeners
+    roleTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const role = btn.getAttribute('data-role');
+        selectRole(role);
+      });
+      // Keyboard navigation support
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const role = btn.getAttribute('data-role');
+          selectRole(role);
+        }
+      });
+    });
 
-    const rememberMe = document.getElementById('remember-me')?.checked || false;
-
-    // Show loading sequence
-    btnText.style.display = 'none';
-    spinner.classList.remove('hide');
-    loginBtn.disabled = true;
-
-    const result = await AuthService.login(activeRole, inputData, rememberMe);
-
-    // End loading sequence
-    btnText.style.display = 'block';
-    spinner.classList.add('hide');
-    loginBtn.disabled = false;
-
-    if (result.success) {
-      isFreshLoginAction = true;
-      // Play crisp transition out animation
-      const loginWrapper = document.getElementById('login-screen');
-      loginWrapper.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-      loginWrapper.style.opacity = '0';
-      loginWrapper.style.transform = 'scale(0.98)';
-
-      setTimeout(() => {
-        LoginCanvas.destroy(); // Clear animation loops to save CPU/battery
-        RouteGuard.enforce(null, (profile) => {
-          initDashboardUI(profile);
-        });
-      }, 200);
-    } else {
-      // Display error feedback on the interface
-      showValidationError(result.errorMessage, result.errorField);
-    }
-  });
-
-  // Handle Future Registration Dialog
-  const signupLink = document.getElementById('signup-link');
-  const signupModal = document.getElementById('signup-modal-placeholder');
-  const closeSignupBtn = document.getElementById('close-signup-modal');
-
-  if (signupLink && signupModal) {
-    signupLink.addEventListener('click', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      signupModal.classList.remove('hide');
-    });
-  }
+      clearValidationErrors();
 
-  if (closeSignupBtn && signupModal) {
-    closeSignupBtn.addEventListener('click', () => {
-      signupModal.classList.add('hide');
-    });
-    // Close on click outside modal
-    signupModal.addEventListener('click', (e) => {
-      if (e.target === signupModal) {
-        signupModal.classList.add('hide');
+      // Collect data based on active role
+      const inputData = {};
+      if (activeLoginRole === 'student') {
+        inputData.studentName = document.getElementById('student-name').value;
+        inputData.rollNumber = document.getElementById('student-roll').value;
+      } else if (activeLoginRole === 'teacher') {
+        inputData.teacherName = document.getElementById('teacher-name').value;
+        inputData.password = document.getElementById('teacher-password').value;
+        inputData.assignedClass = document.getElementById('teacher-class').value;
+      } else if (activeLoginRole === 'admin') {
+        inputData.adminName = document.getElementById('admin-name').value;
+        inputData.password = document.getElementById('admin-password').value;
+      } else if (activeLoginRole === 'superadmin') {
+        inputData.username = document.getElementById('super-username').value;
+        inputData.password = document.getElementById('super-password').value;
+      }
+
+      const rememberMe = document.getElementById('remember-me')?.checked || false;
+
+      // Show loading sequence
+      btnText.style.display = 'none';
+      spinner.classList.remove('hide');
+      loginBtn.disabled = true;
+
+      const result = await AuthService.login(activeLoginRole, inputData, rememberMe);
+
+      // End loading sequence
+      btnText.style.display = 'block';
+      spinner.classList.add('hide');
+      loginBtn.disabled = false;
+
+      if (result.success) {
+        isFreshLoginAction = true;
+        // Play crisp transition out animation
+        const loginWrapper = document.getElementById('login-screen');
+        loginWrapper.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+        loginWrapper.style.opacity = '0';
+        loginWrapper.style.transform = 'scale(0.98)';
+
+        setTimeout(() => {
+          LoginCanvas.destroy(); // Clear animation loops to save CPU/battery
+          RouteGuard.enforce(null, (profile) => {
+            initDashboardUI(profile);
+          });
+        }, 200);
+      } else {
+        // Display error feedback on the interface
+        showValidationError(result.errorMessage, result.errorField);
       }
     });
+
+    // Handle Future Registration Dialog
+    const signupLink = document.getElementById('signup-link');
+    const signupModal = document.getElementById('signup-modal-placeholder');
+    const closeSignupBtn = document.getElementById('close-signup-modal');
+
+    if (signupLink && signupModal) {
+      signupLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        signupModal.classList.remove('hide');
+      });
+    }
+
+    if (closeSignupBtn && signupModal) {
+      closeSignupBtn.addEventListener('click', () => {
+        signupModal.classList.add('hide');
+      });
+      // Close on click outside modal
+      signupModal.addEventListener('click', (e) => {
+        if (e.target === signupModal) {
+          signupModal.classList.add('hide');
+        }
+      });
+    }
   }
 
-  // Kickstart default student selection
+  // Always reset button state and default student selection on returning to login
+  if (btnText) btnText.style.display = 'block';
+  if (spinner) spinner.classList.add('hide');
+  if (loginBtn) loginBtn.disabled = false;
   selectRole('student');
 }
 

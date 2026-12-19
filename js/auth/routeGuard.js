@@ -14,16 +14,31 @@ export const RouteGuard = {
    */
   enforce(onLoggedOut, onLoggedIn) {
     const loginScreen = document.getElementById('login-screen');
+    const welcomeScreen = document.getElementById('welcome-screen');
     const dashboardScreen = document.getElementById('dashboard-screen');
 
     if (!SessionManager.isActive()) {
-      // 1. Hide Dashboard & Show Login
+      // 1. Hide Dashboard & Welcome Overlay, and fully restore Login inline styles
       if (dashboardScreen) dashboardScreen.classList.add('hide');
+      if (welcomeScreen) {
+        welcomeScreen.classList.add('hide');
+        welcomeScreen.classList.remove('fade-out');
+      }
       if (loginScreen) {
         loginScreen.classList.remove('hide');
+        loginScreen.style.removeProperty('display');
+        loginScreen.style.removeProperty('height');
+        loginScreen.style.removeProperty('min-height');
+        loginScreen.style.removeProperty('max-height');
+        loginScreen.style.removeProperty('padding');
+        loginScreen.style.removeProperty('margin');
+        loginScreen.style.transition = '';
         loginScreen.style.opacity = '1';
         loginScreen.style.transform = 'scale(1)';
       }
+      document.body.style.overflow = '';
+      if (typeof window.closeProfileDrawer === 'function') window.closeProfileDrawer();
+      if (typeof window.closeMobileSidebar === 'function') window.closeMobileSidebar();
       if (onLoggedOut) onLoggedOut();
       return false;
     } else {
