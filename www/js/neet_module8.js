@@ -3,7 +3,7 @@
  * NEET FOUNDATION MODULE 8: NEET CHALLENGE ZONE
  * "Integrate Knowledge. Analyze Evidence. Solve Scientific Problems."
  * 
- * Production educational capstone for Mount Carmel Student Learning Platform.
+ * Production educational capstone for Student Learning Platform.
  * 6 In-depth digital textbook chapters, 30 structured clinical worked examples
  * (strictly following the 9-part standard), 14 interactive SVG/Canvas simulation
  * engines, 4-question server-validated knowledge checks, the Final NEET
@@ -8568,7 +8568,7 @@ window.renderNEETM8CompletionCeremony = function() {
         All 8 Modules & The Medical Science Challenge Lab Successfully Mastered
       </p>
       <p style="font-size:14.5px; color:#334155; line-height:1.7; max-width:820px; margin:0 auto 28px;">
-        You have completed the entire continuum of the Mount Carmel NEET Foundation Learning System—from cell biology and atomic structure to organ systems, physics of fluids, biochemical equilibrium, clinical evidence epistemics, and modern AI healthcare frontiers.
+        You have completed the entire continuum of the ${window.AppBranding ? window.AppBranding.get().shortName : 'Crestview'} NEET Foundation Learning System—from cell biology and atomic structure to organ systems, physics of fluids, biochemical equilibrium, clinical evidence epistemics, and modern AI healthcare frontiers.
       </p>
 
       <!-- 8-Module Mastery Summary Grid -->

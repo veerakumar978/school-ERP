@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Mount Carmel Portal - School Management ERP</title>
+  <title>Crestview Portal - School Management ERP</title>
   
   <!-- PWA & Mobile Meta Tags -->
   <meta name="theme-color" content="#0F766E">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Mount Carmel">
+  <meta name="apple-mobile-web-app-title" content="Crestview">
   <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="icons/favicon.png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="demo_favicon.svg">
+  <link rel="apple-touch-icon" href="demo_favicon.svg">
+  <script src="js/branding.js?v=20261230_demo_brand_v1"></script>
 
   <!-- Google Fonts: Outfit for Headings, Inter for Body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,8 +115,8 @@
         <!-- Brand Header -->
         <!-- Brand Header -->
         <div class="login-header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin-bottom: 24px; gap: 15px;">
-          <img src="school_logo.png" alt="Mount Carmel School" style="width: 130px; height: 130px; object-fit: contain; filter: drop-shadow(0 6px 15px rgba(0,0,0,0.1));">
-          <h1 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; color: #0F172A; margin: 0; letter-spacing: -0.5px;">Mount Carmel School</h1>
+          <img src="demo_logo.svg" alt="Crestview Public School" data-brand-logo style="width: 130px; height: 130px; object-fit: contain; filter: drop-shadow(0 6px 15px rgba(0,0,0,0.1));">
+          <h1 data-brand-text="name" style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; color: #0F172A; margin: 0; letter-spacing: -0.5px;">Crestview Public School</h1>
         </div>
         <p class="welcome-subtitle" style="margin-bottom: 24px; font-size: 0.88rem; color: var(--text-secondary); text-align: center;">Select your role to access your dashboard</p>
 
@@ -267,6 +268,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Subtle plain bottom button -->
+    <button type="button" id="portal-mode-btn" aria-label="Portal version" style="position:fixed; bottom:10px; right:14px; z-index:40; background:transparent; border:none; padding:6px 10px; font-family:'Inter', sans-serif; font-size:11px; color:#94a3b8; opacity:0.45; cursor:pointer; letter-spacing:0.04em; border-radius:6px; outline:none; transition:opacity 0.2s;">v2.4</button>
   </div>
 
   <!-- ========================================================================= -->
@@ -300,7 +304,7 @@
 
         <!-- Logo and School Brand -->
         <div class="logo-box">
-          <img src="school_logo.png" alt="Mount Carmel School Logo" class="dashboard-header-logo">
+          <img src="demo_logo.svg" alt="Crestview Public School" data-brand-logo class="dashboard-header-logo">
         </div>
         
         <!-- Welcome Greeting (Beside Logo) -->
@@ -412,7 +416,7 @@
 
     <!-- BOTTOM RIGHT FLOATING AI BUTTON -->
     <div class="ai-assistant-wrapper">
-      <button class="ai-trigger-btn" id="ai-trigger-btn" title="Mount Carmel AI Assistant">
+      <button class="ai-trigger-btn" id="ai-trigger-btn" title="Crestview AI Assistant" data-brand-title="aiTooltip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ai-sparkles-icon">
           <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"></path>
         </svg>
@@ -427,7 +431,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="sparkle-mini"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"></path></svg>
             </div>
             <div>
-              <h3>Mount Carmel AI</h3>
+              <h3 data-brand-text="aiTitle">Crestview AI</h3>
               <p class="ai-status"><span class="status-dot"></span>Online Support Agent</p>
             </div>
           </div>
@@ -439,7 +443,7 @@
         <div class="ai-chat-messages" id="ai-chat-messages">
           <div class="chat-message bot">
             <div class="message-bubble">
-              Welcome to <strong>Mount Carmel Support</strong>. I am your virtual portal assistant. How can I assist you today?
+              Welcome to <strong data-brand-text="aiSupport">Crestview Support</strong>. I am your virtual portal assistant. How can I assist you today?
             </div>
           </div>
         </div>
@@ -716,11 +720,11 @@
         <!-- School Header -->
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:16px; margin-bottom:24px;">
           <div style="display:flex; align-items:center; gap:18px;">
-            <img src="school_logo.png" alt="Mount Carmel School" style="width: 75px; height: 75px; object-fit: contain;">
+            <img src="demo_logo.svg" alt="Crestview Public School" data-brand-logo style="width: 75px; height: 75px; object-fit: contain;">
             <div>
-              <h2 style="margin:0; font-size:1.15rem; font-weight:800; color:#0f172a; letter-spacing:-0.01em;">MOUNT CARMEL SCHOOL</h2>
-              <p style="margin:2px 0 0 0; color:#64748b; font-size:0.68rem; text-transform:uppercase; font-weight:700; letter-spacing:0.05em;">Affiliated to Central Board of Secondary Education</p>
-              <p style="margin:2px 0 0 0; color:#64748b; font-size:0.68rem;">12 Main Residency Road, Bangalore, Karnataka - 560001</p>
+              <h2 data-brand-text="upperName" style="margin:0; font-size:1.15rem; font-weight:800; color:#0f172a; letter-spacing:-0.01em;">CRESTVIEW PUBLIC SCHOOL</h2>
+              <p data-brand-text="receiptBoard" style="margin:2px 0 0 0; color:#64748b; font-size:0.68rem; text-transform:uppercase; font-weight:700; letter-spacing:0.05em;">Affiliated to Central Board of Secondary Education</p>
+              <p data-brand-text="receiptAddress" style="margin:2px 0 0 0; color:#64748b; font-size:0.68rem;">45 Academic Avenue, Green Park - 500001</p>
             </div>
           </div>
           <div style="text-align:right;">
@@ -797,7 +801,7 @@
           <!-- Seal -->
           <div style="position:relative; width:100px; height:100px; border:2px dashed rgba(37,99,235,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; text-align:center; color:rgba(37,99,235,0.4); font-size:0.6rem; font-weight:700; text-transform:uppercase; transform:rotate(-12deg); margin-left:20px;">
             <div style="border:1px solid rgba(37,99,235,0.4); border-radius:50%; width:88px; height:88px; display:flex; align-items:center; justify-content:center; flex-direction:column;">
-              <span>MT. CARMEL</span>
+              <span data-brand-text="sealName">CRESTVIEW</span>
               <span style="font-size:0.5rem; margin-top:2px;">SCHOOL SEAL</span>
             </div>
           </div>
@@ -810,7 +814,7 @@
 
           <!-- Principal Sign -->
           <div style="text-align:center; margin-right:20px;">
-            <div style="font-family:'Courier New', monospace; font-size:0.95rem; font-weight:700; color:#334155; border-bottom:1px solid #cbd5e1; width:150px; padding-bottom:4px; margin-bottom:4px; font-style:italic;">Alexander P.</div>
+            <div data-brand-text="principalSign" style="font-family:'Courier New', monospace; font-size:0.95rem; font-weight:700; color:#334155; border-bottom:1px solid #cbd5e1; width:150px; padding-bottom:4px; margin-bottom:4px; font-style:italic;">R. Kulkarni</div>
             <span style="font-size:0.65rem; color:#64748b; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">Principal Auth</span>
           </div>
         </div>
@@ -823,7 +827,7 @@
 
   <!-- Main JavaScript bundle -->
   <script src="js/iit_module7.js?v=20260912_m7_m8_ultra_v5"></script>
-  <script src="js/iit_module8.js?v=20260913_m8_complete_master_v4"></script>
+  <script src="js/iit_module8.js?v=20261230_demo_brand_v1"></script>
   <script src="js/neet_module1.js?v=20260914_neet_m1_mock_v7"></script>
   <script src="js/neet_module2.js?v=20260914_neet_m2_fix_v3"></script>
   <script src="js/neet_module3.js?v=20260914_neet_m3_bigmock_v2"></script>
@@ -831,8 +835,8 @@
   <script src="js/neet_module5.js?v=20260916_neet_m5_green_v2"></script>
   <script src="js/neet_module6.js?v=20260917_neet_m6_fixes_v3"></script>
   <script src="js/neet_module7.js?v=20260917_neet_m7_layout_fix_v3"></script>
-  <script src="js/neet_module8.js?v=20260922_m8_complete_and_diagrams_v2"></script>
-  <script src="app.js?v=20261219_fix_blank_login_v1"></script>
+  <script src="js/neet_module8.js?v=20261230_demo_brand_v1"></script>
+  <script src="app.js?v=20261230_demo_brand_v1"></script>
   <script type="module" src="js/main.js?v=20261219_logout_fix_v1"></script>
 
   <!-- PWA Service Worker Registration -->

@@ -3097,7 +3097,7 @@ window.renderIITM8Chapter6 = function(state, ch, isCompleted, isUnlocked) {
           IIT Foundation Programme Mastery Milestone
         </h2>
         <p style="font-size:15px; color:#e0e7ff !important; max-width:780px; margin:0 auto 20px; line-height:1.75;">
-          You have completed all eight modules of the Mount Carmel IIT Foundation curriculum. You have practiced the genuine tools of competitive science and engineering:
+          You have completed all eight modules of the ${window.AppBranding ? window.AppBranding.get().shortName : 'Crestview'} IIT Foundation curriculum. You have practiced the genuine tools of competitive science and engineering:
         </p>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:24px; text-align:left; font-size:13px;">
@@ -3124,7 +3124,7 @@ window.renderIITM8Chapter6 = function(state, ch, isCompleted, isUnlocked) {
       <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:18px; padding:28px 32px; margin-bottom:28px; text-align:center;">
         <h3 style="font-size:20px; font-weight:850; color:#0f172a; margin:0 0 10px;">Graduate Module 8 & The IIT Foundation Course</h3>
         <p style="font-size:14.5px; color:#475569; max-width:720px; margin:0 auto 20px; line-height:1.7;">
-          Submit your final verification to complete Chapter 6 and record your official course completion in the Mount Carmel ERP database.
+          Submit your final verification to complete Chapter 6 and record your official course completion in the ${window.AppBranding ? window.AppBranding.get().shortName : 'Crestview'} ERP database.
         </p>
         <button id="btn-complete-m8-c6" class="fn-btn-primary-start" style="padding:16px 44px; font-size:16px; font-weight:900; background:#0f172a; border-color:#0f172a; color:#38bdf8 !important;">
           ${isCompleted ? "Grand Capstone Completed ✓ (Course Mastered)" : "Complete Grand Capstone & Graduate Module 8 🎓"}

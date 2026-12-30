@@ -1,7 +1,7 @@
 // =========================================================================
 // NEET FOUNDATION MODULE 5: GENETICS, HEALTH & SCIENTIFIC THINKING
 // Full Production Implementation — Authoritative 6-Chapter Educational Experience
-// (C) Mount Carmel Portal - Advanced Learning Engine
+// (C) School ERP Portal - Advanced Learning Engine
 // Version: 20260915_neet_m5_v1
 // =========================================================================
 

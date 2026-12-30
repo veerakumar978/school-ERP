@@ -4420,7 +4420,7 @@ function evaluateClass7Activity(seqOrder, activityId, activityType, data) {
       break;
     case 10:
       if (activityId === 'cs_7_ch10_act_1') {
-        return typeof data.code === 'string' && data.code.includes('PRINT') && typeof data.output === 'string' && data.output.toLowerCase().includes('hello mount carmel');
+        return typeof data.code === 'string' && data.code.includes('PRINT') && typeof data.output === 'string' && (data.output.toLowerCase().includes('hello crestview') || data.output.toLowerCase().includes('hello mount carmel'));
       }
       if (activityId === 'cs_7_ch10_challenge') {
         return data.codeCorrected === true && data.output === 'Success';

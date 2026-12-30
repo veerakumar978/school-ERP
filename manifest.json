@@ -1,7 +1,7 @@
 {
-  "name": "Mount Carmel Portal - School Management ERP",
-  "short_name": "Mount Carmel",
-  "description": "Mount Carmel School Management ERP & Academic Learning Platform",
+  "name": "Crestview Portal - School Management ERP",
+  "short_name": "Crestview",
+  "description": "Crestview Public School Management ERP & Academic Learning Platform",
   "start_url": "/",
   "id": "/",
   "display": "standalone",

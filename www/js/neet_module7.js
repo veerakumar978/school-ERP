@@ -3,7 +3,7 @@
  * NEET FOUNDATION MODULE 7: FUTURE NEET & MEDICAL PREPARATION SKILLS
  * "From understanding how to learn to mastering scientific problem-solving"
  * 
- * Production educational module for Mount Carmel Student Learning Platform.
+ * Production educational module for Student Learning Platform.
  * 7 In-depth digital textbook chapters, 28 structured clinical worked examples,
  * interactive simulation engines, progressive guided practice, 2 challenges/ch,
  * 4-question server-scored knowledge checks, and Future Medical Learner Lab.

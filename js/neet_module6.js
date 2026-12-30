@@ -3,7 +3,7 @@
  * NEET FOUNDATION MODULE 6: MEDICAL SCIENCE, HEALTH & THE HUMAN BODY INTEGRATION
  * "From understanding the human body to understanding modern healthcare"
  * 
- * Production educational module for Mount Carmel Student Learning Platform.
+ * Production educational module for Student Learning Platform.
  * 7 In-depth digital textbook chapters, 28+ structured clinical worked examples,
  * interactive simulation engines, progressive guided practice, 2 challenges/ch,
  * and 4-question server-scored knowledge checks.

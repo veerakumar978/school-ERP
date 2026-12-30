@@ -1,5 +1,5 @@
 /**
- * Mount Carmel Portal - Application Controller (SPA)
+ * School Management Portal - Application Controller (SPA)
  * Core Logic, Dynamic View Routing, Animations, Interactive Widgets & AI Assistant
  */
 
@@ -348,10 +348,10 @@ const AppState = {
         { name: "Alexander Vance", xp: 3800, rank: 3 }
       ],
       school: [
-        { name: "Kabir Mehta", xp: 5200, rank: 1, school: "Mount Carmel Main" },
-        { name: "Siddharth Roy", xp: 4200, rank: 12, school: "Mount Carmel East" },
-        { name: "Ananya Sharma", xp: 4000, rank: 15, school: "Mount Carmel East" },
-        { name: "Alexander Vance", xp: 3800, rank: 18, school: "Mount Carmel East" }
+        { name: "Kabir Mehta", xp: 5200, rank: 1, school: (window.AppBranding ? window.AppBranding.get().mainCampus : "Crestview Main") },
+        { name: "Siddharth Roy", xp: 4200, rank: 12, school: (window.AppBranding ? window.AppBranding.get().eastCampus : "Crestview East") },
+        { name: "Ananya Sharma", xp: 4000, rank: 15, school: (window.AppBranding ? window.AppBranding.get().eastCampus : "Crestview East") },
+        { name: "Alexander Vance", xp: 3800, rank: 18, school: (window.AppBranding ? window.AppBranding.get().eastCampus : "Crestview East") }
       ]
     },
     achievements: [
@@ -420,10 +420,10 @@ const AppState = {
         { name: "Alexander Vance", xp: 2400, rank: 3 }
       ],
       school: [
-        { name: "Rohan Das", xp: 4800, rank: 1, school: "Mount Carmel Main" },
-        { name: "Anjali Mehta", xp: 3500, rank: 14, school: "Mount Carmel East" },
-        { name: "Pooja Hegde", xp: 2900, rank: 18, school: "Mount Carmel East" },
-        { name: "Alexander Vance", xp: 2400, rank: 24, school: "Mount Carmel East" }
+        { name: "Rohan Das", xp: 4800, rank: 1, school: (window.AppBranding ? window.AppBranding.get().mainCampus : "Crestview Main") },
+        { name: "Anjali Mehta", xp: 3500, rank: 14, school: (window.AppBranding ? window.AppBranding.get().eastCampus : "Crestview East") },
+        { name: "Pooja Hegde", xp: 2900, rank: 18, school: (window.AppBranding ? window.AppBranding.get().eastCampus : "Crestview East") },
+        { name: "Alexander Vance", xp: 2400, rank: 24, school: (window.AppBranding ? window.AppBranding.get().eastCampus : "Crestview East") }
       ]
     },
     achievements: [
@@ -28561,7 +28561,7 @@ function initAISandbox(canvas) {
     }
     CSState.aiState.prompt = prompt;
     CSState.aiState.action = 'generate';
-    CSState.aiState.generatedText = `A place of learning, bright and wide,\nWhere students study side by side.\nWith pencils, books, and coding labs,\nWe click green flags and draw graphs!\n\nThis school MT Carmel guides our track,\nOn Computer Science, we never look back!`;
+    CSState.aiState.generatedText = `A place of learning, bright and wide,\nWhere students study side by side.\nWith pencils, books, and coding labs,\nWe click green flags and draw graphs!\n\nThis school ${window.AppBranding ? window.AppBranding.get().shortName : 'Crestview'} guides our track,\nOn Computer Science, we never look back!`;
     renderAILayout();
   };
 
@@ -29650,7 +29650,7 @@ function renderClass7PrintSlidesSandbox(canvas) {
 
 // Chapter 10: Q Basic Editor & Black console screen
 function renderClass7QBasicConsoleSandbox(canvas) {
-  CSState.qbasicState.code = CSState.qbasicState.code || 'PRINT "Hello Mount Carmel"\nEND';
+  CSState.qbasicState.code = CSState.qbasicState.code || `PRINT "${window.AppBranding ? window.AppBranding.get().qbasicGreeting : 'Hello Crestview'}"\nEND`;
   CSState.qbasicState.output = CSState.qbasicState.output || '';
   CSState.qbasicState.codeCorrected = CSState.qbasicState.codeCorrected || false;
 
@@ -29685,7 +29685,7 @@ function renderClass7QBasicConsoleSandbox(canvas) {
 
   window.loadQBasicTemplate = function(num) {
     if (num === 1) {
-      CSState.qbasicState.code = 'PRINT "Hello Mount Carmel"\nEND';
+      CSState.qbasicState.code = `PRINT "${window.AppBranding ? window.AppBranding.get().qbasicGreeting : 'Hello Crestview'}"\nEND`;
     } else {
       CSState.qbasicState.code = 'REM Fix quotes spelling error\nPRINT "Success"\nEND';
     }
@@ -29698,8 +29698,10 @@ function renderClass7QBasicConsoleSandbox(canvas) {
     CSState.qbasicState.code = code;
 
     let output = "";
-    if (code.includes('PRINT "Hello Mount Carmel"')) {
-      output = "Hello Mount Carmel\n\nProgram completed successfully.";
+    const _qbGreeting = window.AppBranding ? window.AppBranding.get().qbasicGreeting : 'Hello Crestview';
+    if (code.includes(`PRINT "${_qbGreeting}"`) || code.toLowerCase().includes('print "hello ')) {
+      const m = code.match(/PRINT\s+"([^"]+)"/i);
+      output = `${m ? m[1] : _qbGreeting}\n\nProgram completed successfully.`;
     } else if (code.includes('PRINT "Success"')) {
       output = "Success\n\nProgram completed successfully.";
       CSState.qbasicState.codeCorrected = true;
@@ -30156,7 +30158,7 @@ function getAttendanceHTML() {
               <span style="font-size: 1.2rem; line-height: 1;">ℹ</span>
               <div>
                 <h4 style="margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--primary);">Calculating registry summary...</h4>
-                <p style="margin: 4px 0 0 0; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4;">Connecting to Mount Carmel attendance log systems.</p>
+                <p style="margin: 4px 0 0 0; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4;">Connecting to ${window.AppBranding ? window.AppBranding.get().shortName : 'Crestview'} attendance log systems.</p>
               </div>
             </div>
           </div>
@@ -36747,7 +36749,7 @@ function getHelpHTML() {
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                Timetable slot allocations are decided by division deans. If there is a calendar conflict, please open the Mount Carmel AI Assistant widget at the bottom right and select "Contact Class Teacher" for support ticket filing.
+                Timetable slot allocations are decided by division deans. If there is a calendar conflict, please open the ${window.AppBranding ? window.AppBranding.get().aiTitle : 'Crestview AI'} Assistant widget at the bottom right and select "Contact Class Teacher" for support ticket filing.
               </div>
             </div>
           </div>
@@ -37569,7 +37571,7 @@ function initAIAssistant() {
       case "grades":
         return `📈 <strong>Grade report:</strong><br>Your current GPA is <strong>9.25/10.00</strong>. You are currently ranked <strong>#4</strong> in Class 12-A Alpha division. Keep up the good work!`;
       case "contact":
-        return `📧 <strong>Contact Class Teacher:</strong><br>Your class teacher coordinator is <strong>Dr. Catherine Halsey</strong>.<br>Email: <code>halsey.c@mountcarmelschool.edu</code><br>Phone: +1 (555) 902-8821.`;
+        return `📧 <strong>Contact Class Teacher:</strong><br>Your class teacher coordinator is <strong>Dr. Catherine Halsey</strong>.<br>Email: <code>${window.AppBranding ? window.AppBranding.get().teacherEmail : 'halsey.c@crestviewpublic.edu'}</code><br>Phone: +1 (555) 902-8821.`;
       default:
         return "Support request logged. Tutors will reply to your registered email.";
     }
@@ -43074,7 +43076,7 @@ function getParentHomeHTML() {
               <div>
                 <h4 style="margin:0; font-size:1rem; color:var(--text-primary);">Mrs. Rose Vance</h4>
                 <p style="margin:2px 0 0 0; font-size:0.8rem; color:var(--text-secondary);">Mathematics Teacher • Class 12-A</p>
-                <p style="margin:2px 0 0 0; font-size:0.75rem; color:#2563eb;">rose.vance@mountcarmelschool.edu</p>
+                <p style="margin:2px 0 0 0; font-size:0.75rem; color:#2563eb;">${window.AppBranding ? window.AppBranding.get().roseEmail : 'rose.vance@crestviewpublic.edu'}</p>
               </div>
             </div>
 
@@ -46947,7 +46949,7 @@ async function showCertificatePrintPreview(studentId, classesStudiedText, studyY
             
             <!-- Watermark image center-aligned -->
             <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); opacity:0.08; width:350px; height:auto; pointer-events:none; z-index:0; display:flex; justify-content:center; align-items:center;">
-              <img src="school_logo.png" style="width:380px; height:auto;" />
+              <img src="${window.AppBranding ? window.AppBranding.get().logo : 'demo_logo.svg'}" style="width:380px; height:auto;" />
             </div>
 
             <div style="z-index:1; position:relative;">
@@ -46955,15 +46957,15 @@ async function showCertificatePrintPreview(studentId, classesStudiedText, studyY
               <div style="display:flex; align-items:center; gap:16px; border-bottom:3px double #0d3880; padding-bottom:12px; margin-bottom:8px;">
                 <!-- Crest Logo -->
                 <div style="flex-shrink:0;">
-                  <img src="school_logo.png" style="width:95px; height:auto; display:block;" />
+                  <img src="${window.AppBranding ? window.AppBranding.get().logo : 'demo_logo.svg'}" style="width:95px; height:auto; display:block;" />
                 </div>
                 <!-- Calligraphy Text -->
                 <div style="flex:1; text-align:center;">
-                  <div style="font-size:3.5rem; font-family:'Old English Text MT', 'UnifrakturMaguntia', 'Georgia', serif; font-weight:normal; color:#d92121; line-height:1.1; margin-bottom:6px;">Mount Carmel School</div>
-                  <div style="font-size:0.88rem; font-family:'Arial', Helvetica, sans-serif; font-weight:700; color:#0d3880; letter-spacing:0.04em; margin-bottom:2px; text-transform:uppercase;">Recongised by Govt. of A.P.</div>
-                  <div style="font-size:0.82rem; font-family:'Arial', Helvetica, sans-serif; font-weight:700; color:#0d3880; margin-bottom:2px;">Indrapalem, Kakinada, Andhra Pradesh, India</div>
-                  <div style="font-size:0.82rem; font-family:'Arial', Helvetica, sans-serif; font-weight:700; color:#0d3880; margin-bottom:2px;">Ph : 9248104567, 9494990777</div>
-                  <div style="font-size:0.82rem; font-family:'Arial', Helvetica, sans-serif; font-weight:700; color:#0d3880;">e-mail : mountcarmelkakinada@rediffmail.com</div>
+                  <div style="font-size:3.5rem; font-family:'Old English Text MT', 'UnifrakturMaguntia', 'Georgia', serif; font-weight:normal; color:#d92121; line-height:1.1; margin-bottom:6px;">${window.AppBranding ? window.AppBranding.get().name : 'Crestview Public School'}</div>
+                  <div style="font-size:0.88rem; font-family:'Arial', Helvetica, sans-serif; font-weight:700; color:#0d3880; letter-spacing:0.04em; margin-bottom:2px; text-transform:uppercase;">${window.AppBranding ? window.AppBranding.get().certBoard : 'Recognised by State Education Board'}</div>
+                  <div style="font-size:0.82rem; font-family:'Arial', Helvetica, sans-serif; font-weight:700; color:#0d3880; margin-bottom:2px;">${window.AppBranding ? window.AppBranding.get().certAddress : '45 Academic Avenue, Green Park, India'}</div>
+                  <div style="font-size:0.82rem; font-family:'Arial', Helvetica, sans-serif; font-weight:700; color:#0d3880; margin-bottom:2px;">${window.AppBranding ? window.AppBranding.get().certPhone : 'Ph : 9848012345, 9848054321'}</div>
+                  <div style="font-size:0.82rem; font-family:'Arial', Helvetica, sans-serif; font-weight:700; color:#0d3880;">${window.AppBranding ? window.AppBranding.get().certEmail : 'e-mail : office@crestviewpublic.edu'}</div>
                 </div>
               </div>
 
@@ -47037,7 +47039,7 @@ async function showCertificatePrintPreview(studentId, classesStudiedText, studyY
               <!-- Double divider slogan footer -->
               <div>
                 <div style="border-top:2px solid #0d3880; margin-bottom:4px;"></div>
-                <div style="text-align:center; font-size:1.15rem; font-weight:900; color:#0d3880; letter-spacing:0.18em; font-family:'Arial', sans-serif; padding:2px 0;">A MISSION WITH A VISSION</div>
+                <div style="text-align:center; font-size:1.15rem; font-weight:900; color:#0d3880; letter-spacing:0.18em; font-family:'Arial', sans-serif; padding:2px 0;">${window.AppBranding ? window.AppBranding.get().certSlogan : 'EXCELLENCE THROUGH KNOWLEDGE'}</div>
                 <div style="border-bottom:2px solid #0d3880; margin-top:4px;"></div>
               </div>
             </div>
@@ -52384,7 +52386,7 @@ function getCOCLearningHTML() {
       <div class="page-header" style="display:flex; justify-content:space-between; align-items:center;">
         <div class="page-title-group">
           <h1 id="coc-portal-title">🛡️ Code of Conduct (COC)</h1>
-          <p id="coc-portal-desc" style="color:var(--text-secondary); font-size:14px; margin-top:4px;">Mount Carmel School Employee Handbook & Training Program</p>
+          <p id="coc-portal-desc" style="color:var(--text-secondary); font-size:14px; margin-top:4px;">${window.AppBranding ? window.AppBranding.get().name : 'Crestview Public School'} Employee Handbook & Training Program</p>
         </div>
       </div>
       <div id="coc-main-content-area" style="display:flex; flex-direction:column; gap:24px;">
@@ -52484,7 +52486,7 @@ function bindCOCLearningEvents() {
           mockSectionHTML = `
             <div class="le-mock-start-card" style="margin-top: 24px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 32px; text-align: center; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: center; gap: 16px;">
               <h2 style="margin: 0; font-weight: 800; font-size: 22px;">🏆 Grand Test Unlocked</h2>
-              <p style="margin: 0; color: var(--text-secondary); font-size: 14px; max-width: 600px; line-height: 1.6;">Congratulations! You have read all 18 sections of the Mount Carmel School Employee Code of Conduct. You must now pass the comprehensive Grand Test evaluation covering the handbook guidelines to complete the course.</p>
+              <p style="margin: 0; color: var(--text-secondary); font-size: 14px; max-width: 600px; line-height: 1.6;">Congratulations! You have read all 18 sections of the ${window.AppBranding ? window.AppBranding.get().name : 'Crestview Public School'} Employee Code of Conduct. You must now pass the comprehensive Grand Test evaluation covering the handbook guidelines to complete the course.</p>
               <button class="btn btn-login" onclick="window.startCOCGrandTest()" style="margin-top: 8px; padding: 10px 24px;">
                 Start Grand Test
               </button>

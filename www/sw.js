@@ -1,16 +1,17 @@
-// Mount Carmel Portal Service Worker
+// School ERP Portal Service Worker
 // Production PWA with Cache Safety (Strictly network-only for authenticated APIs)
 
-const CACHE_NAME = 'mount-carmel-static-v3';
+const CACHE_NAME = 'erp-portal-static-v4';
 
 const STATIC_SHELL_ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/js/branding.js',
   '/manifest.json',
-  '/school_logo.png',
-  '/school_horizontal_logo.png',
+  '/demo_logo.svg',
+  '/demo_favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-192.png',
